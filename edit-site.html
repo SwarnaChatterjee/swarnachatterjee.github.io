@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit SwarnaScope</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;color:#29202a;background:#fff5f8}header{padding:1rem 1.5rem;background:white;border-bottom:1px solid #e8d6e0}h1{margin:0;font-size:1.5rem}header p{margin:.5rem 0}main{display:grid;grid-template-columns: minmax(300px,370px) 1fr;min-height:82vh}form{padding:1rem 1.5rem}label{display:grid;gap:.25rem;margin:.65rem 0}input,textarea,select,button{font:inherit;border:1px solid #b596a8;border-radius:4px;padding:.4rem;background:white;color:inherit}input[type=color]{padding:2px;width:100%;height:2.2rem}textarea{resize:vertical}button{background:#a32860;color:white;padding:.65rem .85rem;cursor:pointer}fieldset{margin:1rem 0;border:1px solid #e8d6e0}legend{font-weight:700}.colours{display:grid;grid-template-columns:1fr 1fr;gap:0 .75rem}iframe{width:100%;height:100%;min-height:75vh;border:0;background:white}small{display:block;margin:.6rem 0}@media(max-width:750px){main{grid-template-columns:1fr}}
+</style>
+<script src="site-settings.js"></script>
+</head>
+<body>
+<header><h1>Edit SwarnaScope</h1><p>Change your introduction or style using the form. The preview updates as you type.</p></header>
+<main>
+<form id="settings">
+<label>Name<input name="name" required></label>
+<label>Research tagline<input name="tagline"></label>
+<label>Bio<textarea name="bio" rows="7"></textarea></label>
+<small>Leave a blank line between paragraphs.</small>
+<label>Contact email<input name="email" type="email" required></label>
+<fieldset><legend>Colours</legend><div class="colours">
+<label>Page background<input name="background" type="color"></label>
+<label>Cards<input name="panel" type="color"></label>
+<label>Accent<input name="accent" type="color"></label>
+<label>Main text<input name="text" type="color"></label>
+</div></fieldset>
+<fieldset><legend>Fonts</legend>
+<label>Headings<select name="headingFont"></select></label>
+<label>Body text<select name="bodyFont"></select></label>
+<label>Text size<input name="bodySize" type="number" min="14" max="24" required></label>
+</fieldset>
+<button type="submit">Download site-settings.js</button>
+<small>Replace the existing settings file in your site folder and on GitHub. Refresh this editor to start from the saved choices.</small>
+</form>
+<iframe src="index.html" title="SwarnaScope live preview"></iframe>
+</main>
+<script>
+const form = document.querySelector("#settings");
+const preview = document.querySelector("iframe");
+const fonts = ["Georgia", "system-ui", "Arial", "Verdana", "Trebuchet MS"];
+for (const field of ["headingFont", "bodyFont"]) {
+  for (const font of fonts) form.elements[field].add(new Option(font === "system-ui" ? "System default" : font, font));
+}
+for (const [field, value] of Object.entries(window.siteSettings)) {
+  form.elements[field].value = field === "bio" ? value.join("\n\n") : value;
+}
+
+function getSettings() {
+  const settings = Object.fromEntries(new FormData(form));
+  settings.bio = settings.bio.trim().split(/\n\s*\n/).filter(Boolean);
+  settings.bodySize = Number(settings.bodySize);
+  return settings;
+}
+
+function refreshPreview() {
+  preview.contentWindow.postMessage({type: "swarnascope-preview", settings: getSettings()}, "*");
+}
+
+preview.addEventListener("load", refreshPreview);
+form.addEventListener("input", refreshPreview);
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const content = "window.siteSettings = " + JSON.stringify(getSettings(), null, 2) + ";\n";
+  const url = URL.createObjectURL(new Blob([content], {type: "text/javascript"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "site-settings.js";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script>
+</body>
+</html>
