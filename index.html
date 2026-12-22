@@ -17,6 +17,30 @@
     .skills-list { grid-template-columns: 1fr; gap: 3px; }
     .skills-list dd { margin-bottom: 8px; }
   }
+
+/* Sticky navigation and compact research records */
+html { scroll-padding-top: var(--nav-offset, 100px); }
+body > header { position: sticky; top: 0; z-index: 10; background: var(--bg, #fff); }
+body > header nav { gap: 8px 18px; min-height: 58px; }
+nav a[aria-current="location"] { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+#projects .research-story { padding: clamp(18px, 4vw, 36px); margin-top: 20px; border: 1px solid var(--line); border-radius: 9px; }
+#projects .research-story .wrap { width: 100%; }
+.compact { padding-block: clamp(26px, 5vw, 52px); }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 12px; margin: 16px 0; }
+.overview-card { padding: 15px; border-radius: 7px; }
+.overview-card p { margin: 4px 0 0; }
+.overview-card p.eyebrow { color: var(--accent); }
+.overview-card h3 { margin-top: 8px; line-height: 1.2; }
+.record-list { display: grid; gap: 7px; }
+.record { border: 1px solid var(--line); border-radius: 6px; }
+.record > summary { padding: 10px 14px; cursor: pointer; font-weight: 650; }
+.record > summary:hover, .record[open] > summary { background: var(--paper); color: var(--accent); }
+.record-content { padding: 5px 16px 14px; }
+#publications .record-content li { padding: 6px 0; }
+@media (max-width: 760px) {
+  body > header nav { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+  body > header nav a { flex: none; }
+}
 </style>
 </head>
 <body>
@@ -66,12 +90,11 @@
 
 </div>
 
-<section id="research" class="feature">
+<section id="projects" class="wrap section"><h2>Research projects</h2><article id="research" class="feature research-story">
 <div class="wrap feature-grid">
 <div>
-<p class="eyebrow">Featured research</p>
-<h2>Where does the halo end?</h2>
-<p>In RXC J0528.9−3927, faint radio emission surrounds the central halo and extends to about 2 Mpc. The surface-brightness profile suggests a possible second component.</p>
+<p class="eyebrow">Radio megahalos</p><h3>Where does the halo end?</h3>
+<p>How far can diffuse radio emission extend in a galaxy cluster is an open question for radio astronomy in the SKA era. In RXC J0528.9−3927, faint radio emission surrounds the central halo and extends to about 2 Mpc. The surface-brightness profile suggests a possible second component.</p>
 <p>That makes this cluster a candidate radio megahalo. Deeper observations at additional frequencies are needed for confirmation.</p>
 <a href="https://www.ursi.org/Publications/RadioScienceLetters/Volume8/RSL26-0116.pdf">Read the paper ↗</a></div>
 <figure class="viewer">
@@ -81,16 +104,14 @@
 <button type="button" data-view="profile" aria-pressed="false">Brightness profile</button></div>
 <img id="research-image" src="images/j0528-diffuse.webp" alt="Compact-source-subtracted MeerKAT map with radio contours and a dashed circle marking R500">
 <figcaption id="research-caption" aria-live="polite">Compact-source-subtracted MeerKAT map at 26″ resolution. The dashed circle marks R₅₀₀. Figure 1, Chatterjee &amp; Knowles.</figcaption></figure>
-</div></section>
-
-<section id="abell-2108" class="feature">
+</div></article><article id="abell-2108" class="feature research-story">
 <div class="wrap feature-grid">
 <div>
-<h2>Double relic in low mass cluster</h2>
+<p class="eyebrow">Merger shocks and relics</p><h3>A double relic in Abell 2108</h3>
 <p>Abell 2108 was already known to host a relic to the southwest. Our uGMRT observations revealed a second, fainter relic to the northeast, making this low-mass cluster an unusual double-relic system.</p>
 <div class="actions">
 <a href="https://academic.oup.com/mnras/article/527/4/10986/7510865">Read the paper ↗</a>
-<a href="#abell-2108-press">Press coverage ↓</a></div></div>
+<a href="#abell-2108-press">Press coverage ↓</a><a href="https://doi.org/10.1007/s12036-024-10026-8"></a></div></div>
 <figure class="viewer">
 <div class="switch" role="group" aria-label="Choose an Abell 2108 figure">
 <button type="button" data-relic="0" aria-pressed="true">Composite view</button>
@@ -99,28 +120,12 @@
 </div>
 <img id="relic-image" src="images/a2108-composite.webp" alt="Abell 2108 composite showing the northeastern and southwestern radio relics">
 <figcaption id="relic-caption" aria-live="polite">Abell 2108 in optical (green), X-ray (blue), and radio (red). Chatterjee et al., Figure 3.</figcaption>
-</figure></div></section>
-<section id="projects" class="wrap section">
-<h2>Research projects</h2>
-<div class="cards project-cards">
-<article class="card">
-<img loading="lazy" src="images/j0528-diffuse.webp" alt="Observed cluster image for Radio megahalos">
-<h3>Radio megahalos</h3>
-<p>How far can cluster-wide radio emission extend? I use deep MeerKAT observations to search for faint emission beyond the central halo.</p>
-<a href="#research">RXC J0528.9-3927 ↗</a></article>
-<article class="card">
-<img loading="lazy" src="images/a2108-composite.webp" alt="Observed cluster image for Merger shocks and relics">
-<h3>Merger shocks and relics</h3>
-<p>I use radio and X-ray observations to study how merger shocks accelerate particles in galaxy clusters. My work includes the discovery of a second relic in Abell 2108 and a multi-frequency study of the Abell 115 relic.</p>
-<p><a href="https://doi.org/10.1093/mnras/stad3865">Read the Abell 2108 paper ↗</a><br>
-<a href="https://doi.org/10.1007/s12036-024-10026-8">Read the Abell 115 paper ↗</a></p></article>
-<article class="card">
+</figure></div></article><div class="cards project-cards"><article class="card">
 <img loading="lazy" src="images/a384-composite.webp" alt="Observed cluster image for Radio halos and cluster dynamics">
 <h3>Radio halos and cluster dynamics</h3>
 <p>I am using uGMRT to carry out follow-up observations of galaxy clusters from the <a href="https://academic.oup.com/mnras/article/504/2/1749/6210999">MERGHERS pilot</a> sample with uGMRT to study how diffuse radio emission varies with frequency and how it relates to cluster dynamics. In Abell 384 radio, X-ray, and optical data were used to study the halo and the cluster’s merger history. I’m continuing the follow-up on several systems.</p>
 <p><a href="https://doi.org/10.1093/mnras/staf480">Read the Abell 384 paper ↗</a><br>
-<a href="#research">Explore RXC J0528.9−3927 ↓</a></p></article>
-<article class="card">
+<a href="#research">Explore RXC J0528.9−3927 ↓</a></p></article><article class="card">
 <h3>Mock catalog for radio halos</h3>
 <p>In this project we explored machine learning for creating realistic mock radio halos in galaxy clusters from their X-ray information.</p></article></div></section>
 <section id="observing" class="wrap section">
@@ -140,32 +145,6 @@
 </dl></div>
 </section>
 <section id="highlights" class="wrap section archive">
-<h2>Previews from first-author papers</h2>
-<div class="switch" role="group" aria-label="Choose a cluster slide">
-<button type="button" data-slide="4" aria-pressed="false">RXC J0528.9-3927</button>
-<button type="button" data-slide="0" aria-pressed="true">Abell 384</button>
-<button type="button" data-slide="1" aria-pressed="false">Abell 115</button>
-<button type="button" data-slide="2" aria-pressed="false">Abell 2108</button>
-<button type="button" data-slide="3" aria-pressed="false">Abell 1351</button></div>
-<div class="slide-controls">
-<button type="button" id="previous-slide" aria-label="Previous paper">← Previous</button><output id="slide-number" aria-live="polite">1 / 5</output>
-<button type="button" id="next-slide" aria-label="Next paper">Next →</button></div>
-<div class="archive-gallery">
-<figure data-cluster="0">
-<img loading="lazy" width="1050" height="805" src="images/a384-composite.webp" alt="Abell 384 research figure">
-<figcaption><strong>Abell 384 · Radio halo and cluster dynamics</strong><br>Radio halo emission in red, XMM–Newton X-ray emission in blue, and DES optical emission in green. Chatterjee et al., Figure 9. <a href="https://arxiv.org/abs/2408.09571">Read the paper ↗</a></figcaption></figure>
-<figure data-cluster="1" hidden>
-<img loading="lazy" width="1050" height="805" src="images/a115-radio-xray.webp" alt="Abell 115 research figure">
-<figcaption><strong>Abell 115 · The spectrum of an atypical radio relic</strong><br>XMM X-ray Image of A115 overlaid with uGMRT band-3 radio contours showing the radio relic and radio galaxies in the A115 cluster <a href="https://arxiv.org/abs/2409.07574">Read the paper ↗</a></figcaption></figure>
-<figure data-cluster="2" hidden>
-<img loading="lazy" width="1050" height="805" src="images/a2108-composite.webp" alt="Abell 2108 research figure">
-<figcaption><strong>Abell 2108 · Discovery of a second radio relic</strong><br>A composite image of the A2108 cluster showing the optical galaxy distribution in green, ICM gas in blue and radio emissions in red. <a href="https://doi.org/10.1093/mnras/stad3865">Read the paper ↗</a></figcaption></figure>
-<figure data-cluster="3" hidden>
-<img loading="lazy" width="1050" height="805" src="images/a1351-radio.webp" alt="Abell 1351 research figure">
-<figcaption><strong>Abell 1351 · The origin of a bright radio relic</strong><br>GMRT 610 MHz image with GMRT contours in black and VLA contours in red. Chatterjee et al., Figure 2. <a href="https://arxiv.org/abs/2207.02850">Read the paper ↗</a></figcaption></figure>
-<figure data-cluster="4" hidden>
-<img loading="lazy" width="836" height="700" src="images/j0528-diffuse.webp" alt="Compact-source-subtracted MeerKAT map of the candidate megahalo in RXC J0528.9−3927">
-<figcaption><strong>RXC J0528.9−3927 · A candidate radio megahalo</strong><br>MeerKAT 1.28 GHz image of the central radio halo and faint outer emission extending to about 2 Mpc. <a href="https://arxiv.org/abs/2608.12042">Read the paper ↗</a></figcaption></figure></div>
 <div class="press-section">
 <h3 id="abell-2108-press">Abell 2108 in the press</h3>
 <div class="press-grid">
@@ -181,12 +160,7 @@
   <img src="images/press-3.webp" alt="" loading="lazy">
   <div><span class="eyebrow">The Indian Express</span><strong>Indian astronomers discover rare double radio relic system in galaxy cluster Abell 2108</strong><small>NCRA–TIFR</small></div>
 </a></div></div></section>
-<section id="publications" class="wrap section archive">
-<h2>Publications</h2>
-<p>I have led five journal papers as first author, co-authored five additional journal papers, and contributed to two book chapters in <em>Advancing Astrophysics with the SKA II</em>.</p>
-<div class="group">
-  <h4 class="year">2026</h4>
-  <ul>
+<section id="publications" class="wrap section archive compact"><h2>Publications</h2><div class="overview-grid"><article class="card overview-card"><p class="eyebrow">Journal articles</p><h3>5 first-author papers</h3><p>Plus 5 additional co-authored journal papers.</p></article><article class="card overview-card"><p class="eyebrow">SKA science</p><h3>2 book chapters</h3><p>Radio halos and merger shocks in the SKA era.</p></article><article class="card overview-card"><p class="eyebrow">Rapid follow-up</p><h3>2 GCN Circulars</h3><p>Radio observations of a gamma-ray burst and a gravitational-wave candidate.</p></article></div><div class="record-list"><details class="record"><summary>2026 journal articles</summary><div class="record-content"><ul>
     <li>
       <a href="https://arxiv.org/abs/2608.12042">MeerKAT Reveals Evidence of a Candidate Radio Megahalo at Gigahertz Frequency</a><br>
       <strong>Chatterjee, S.</strong>, &amp; Knowles, K. · <em>Radio Science Letters</em> (2026, accepted)
@@ -207,10 +181,7 @@
       Mohnani, S., Banerjee, B., Miceli, D., Nava, L., Oganesyan, G., Tiwari, P., Ierardi, A., De Santis, A. L., Macera, S., Shukla, A., Branchesi, M., <strong>Chatterjee, S.</strong>, Agarwal, S., Datta, A., Yadav, K. K., &amp; Anupama, G. C.
       <em>Astronomy &amp; Astrophysics</em>, 705, A227 (2026)
     </li>
-  </ul>
-
-  <h4 class="year">2025</h4>
-  <ul>
+  </ul></div></details><details class="record"><summary>2025 journal articles</summary><div class="record-content"><ul>
     <li>
       <a href="https://doi.org/10.3847/1538-4357/ae1964">Illuminating the Diffuse Radio Emission in the Low-Mass Cluster Abell 13</a><br>
       Anand, N., <strong>Chatterjee, S.</strong>, Rahaman, M., Datta, A., &amp; Raja, R. ·
@@ -227,39 +198,26 @@
       <strong>Chatterjee, S.</strong>, &amp; Datta, A. ·
       <em>Journal of Astrophysics and Astronomy</em>, 46(1), article 1 (2025)
     </li>
-  </ul>
-
-  <h4 class="year">2024</h4>
-  <ul>
+  </ul></div></details><details class="record"><summary>2024 journal articles</summary><div class="record-content"><ul>
     <li>
       <a href="https://doi.org/10.1093/mnras/stad3865">A New Enigmatic Radio Relic in the Low-mass Cluster Abell 2108</a><br>
       <strong>Chatterjee, S.</strong>, Rahaman, M., Datta, A., Kale, R., &amp; Paul, S. ·
       <em>Monthly Notices of the Royal Astronomical Society</em>, 527(4), 10986–10992 (2024)
     </li>
-  </ul>
-
-  <h4 class="year">2023</h4>
-  <ul>
+  </ul></div></details><details class="record"><summary>2023 journal articles</summary><div class="record-content"><ul>
     <li>
       <a href="https://doi.org/10.1007/s12036-023-09914-2">Exploring diffuse radio emission in galaxy clusters and groups with uGMRT and SKA</a><br>
       Paul, S., Kale, R., Datta, A., Basu, A., Sur, S., Parekh, V.,
       Gupta, P., <strong>Chatterjee, S.</strong>, et al. ·
       <em>Journal of Astrophysics and Astronomy</em>, 44(1), article 38 (2023)
     </li>
-  </ul>
-
-  <h4 class="year">2022</h4>
-  <ul>
+  </ul></div></details><details class="record"><summary>2022 journal articles</summary><div class="record-content"><ul>
     <li>
       <a href="https://doi.org/10.3847/1538-3881/ac7d5d">Unveiling the Origin of Peculiar Diffuse Radio Emission in A1351</a><br>
       <strong>Chatterjee, S.</strong>, Rahaman, M., Datta, A., &amp; Raja, R. ·
       <em>The Astronomical Journal</em>, 164(3), article 83 (2022)
     </li>
-  </ul>
-
-  <h3>Book chapters</h3>
-  <h4 class="year">2026</h4>
-  <ul>
+  </ul></div></details><details class="record"><summary>Book chapters</summary><div class="record-content"><h3>Book chapters</h3><h4 class="year">2026</h4><ul>
     <li>
       <a href="https://doi.org/10.48550/arXiv.2606.24738">Probing Merger Shocks in Galaxy Clusters in the SKA Era</a><br>
       Pal, A., Kale, R., Di Gennaro, G., de Gasperin, F., <strong>Chatterjee, S.</strong>, Rahaman, M., Santra, R., Pandey-Pommier, M., Datta, A., Knowles, K., &amp; Anand, N. S. ·
@@ -270,230 +228,91 @@
       Cassano, R., Di Gennaro, G., Cuciti, V., Datta, A., Balboni, M., Bernardi, G., Bonafede, A., Botteon, A., Brüggen, M., Brunetti, G., <strong>Chatterjee, S.</strong>, Dolag, K., Ettori, S., Gastaldello, F., Giacintucci, S., Giocoli, C., Gitti, M., Kale, R., Pandey-Pommier, M., Pratt, G. W., Rahaman, M., Rossetti, M., Röttgering, H. J. A., Santra, R., Srikanth, K. S. L., van Weeren, R. J., &amp; Venturi, T. ·
 <em>Advancing Astrophysics with the SKA II</em>, AASKAII/Cassano01 (2026)
     </li>
-  </ul>
-
-<h3>GCN Circulars</h3>
-<h4 class="year">2025</h4>
-<ul>
+  </ul></div></details><details class="record"><summary>GCN Circulars</summary><div class="record-content"><h3>GCN Circulars</h3><h4 class="year">2025</h4><ul>
 <li>
 <a href="https://gcn.nasa.gov/circulars/41577">LIGO/Virgo/KAGRA S250818k: uGMRT 1.3 GHz observations of AT2025ulz</a><br>
 Bruni, G., Chandra, P., <strong>Chatterjee, S.</strong>, et al. ·
 <em>GCN Circular</em> 41577 (2025)
 </li>
-</ul>
-<h4 class="year">2023</h4>
-<ul>
+</ul><h4 class="year">2023</h4><ul>
 <li>
 <a href="https://gcn.nasa.gov/circulars/34727">GRB 230812B: Radio observations with the uGMRT</a><br>
 Mohnani, S., <strong>Chatterjee, S.</strong>, Banerjee, B., et al. ·
 <em>GCN Circular</em> 34727 (2023)
 </li>
-</ul>
+</ul></div></details></div><p><a href="https://orcid.org/0000-0001-8194-8714">ORCID profile ↗</a></p></section>
 
-  <p><a href="https://orcid.org/0000-0001-8194-8714">ORCID profile ↗</a></p>
-</div>
-</section>
-
-<section id="academic" class="wrap section archive">
-<h2>Academic background</h2>
-<div class="group">
-<h3>Research experience</h3>
-<h4 class="year">2027 </h4>
-<p>SARAO Postdoctoral Fellow, University of the Western Cape, South Africa.</p>
-<h4 class="year">December 2024– November 2026</h4>
-<p>NRF/SNSF Postdoctoral Fellow Rhodes University, South Africa</p>
-<h4 class="year">September 2024 – November 2024</h4>
-<p>Senior Project Associate IIT Indore, India</p>
-<h4 class="year">July 2022– July 2024</h4>
-<p>Senior Research Fellow IIT Indore, India (Funded by Ministry of Human Resource and Development, Government of India)</p>
-<h4 class="year">July 2019– June 2022</h4>
-<p>Junior Research Fellow IIT Indore, India (Funded by Ministry of Human Resource and Development, Government of India)</p></div>
-<div class="group">
-<h3>Education</h3>
-<h4 class="year">2019-2024</h4>
-<ul>
+<section id="academic" class="wrap section archive compact"><h2>Academic background</h2><div class="overview-grid"><article class="card overview-card"><p class="eyebrow">2027</p><h3>SARAO fellowship</h3><p>University of the Western Cape</p></article><article class="card overview-card"><p class="eyebrow">2019–2024</p><h3>PhD</h3><p>Indian Institute of Technology Indore</p></article><article class="card overview-card"><p class="eyebrow">2026</p><h3>Young Scientist Award</h3><p>URSI GASS, Kraków</p></article></div><div class="record-list"><details class="record"><summary>Research experience</summary><div class="record-content"><h4 class="year">2027 </h4><p>SARAO Postdoctoral Fellow, University of the Western Cape, South Africa.</p><h4 class="year">December 2024– November 2026</h4><p>NRF/SNSF Postdoctoral Fellow Rhodes University, South Africa</p><h4 class="year">September 2024 – November 2024</h4><p>Senior Project Associate IIT Indore, India</p><h4 class="year">July 2022– July 2024</h4><p>Senior Research Fellow IIT Indore, India (Funded by Ministry of Human Resource and Development, Government of India)</p><h4 class="year">July 2019– June 2022</h4><p>Junior Research Fellow IIT Indore, India (Funded by Ministry of Human Resource and Development, Government of India)</p></div></details><details class="record"><summary>Education</summary><div class="record-content"><h4 class="year">2019-2024</h4><ul>
 <li>
-<p>🎓Doctor of Philosophy (Ph.D.) --&gt; Indian Institute of Technology Indore, IndiaTopic:Tracing the Origin of Diffuse Radio Emission in Galaxy Clusters</p></li></ul>
-<h4 class="year">2015-2017</h4>
-<ul>
+<p>🎓Doctor of Philosophy (Ph.D.) --&gt; Indian Institute of Technology Indore, IndiaTopic:Tracing the Origin of Diffuse Radio Emission in Galaxy Clusters</p></li></ul><h4 class="year">2015-2017</h4><ul>
 <li>
-<p>🏛️ Master of Science (M.Sc. Physics) --&gt; Kalyani University, West Bengal, IndiaSpecialization:Nuclear and Particle Physics</p></li></ul>
-<h4 class="year">2012-2015</h4>
-<ul>
+<p>🏛️ Master of Science (M.Sc. Physics) --&gt; Kalyani University, West Bengal, IndiaSpecialization:Nuclear and Particle Physics</p></li></ul><h4 class="year">2012-2015</h4><ul>
 <li>
-<p>🏛️ Bachelor of Science (B.Sc. Physics) --&gt; University of Burdwan, West Bengal, India</p></li></ul>
-<h4 class="year">2010-2012</h4>
-<ul>
+<p>🏛️ Bachelor of Science (B.Sc. Physics) --&gt; University of Burdwan, West Bengal, India</p></li></ul><h4 class="year">2010-2012</h4><ul>
 <li>
-<p>🏫 Higher Secondary (12th Standard) --&gt; U.G.M.K Girls&#x27; High School, West Bengal, India</p></li></ul>
-<h4 class="year">2010</h4>
-<ul>
+<p>🏫 Higher Secondary (12th Standard) --&gt; U.G.M.K Girls' High School, West Bengal, India</p></li></ul><h4 class="year">2010</h4><ul>
 <li>
-<p>🏫 Secondary (10th Standard) --&gt;U.G.M.K Girls&#x27; High School, West Bengal, India</p></li></ul></div>
-<div class="group">
-<h3>Scholastic achievements</h3>
-<p><h4 class="year">2017 and 2019</h4>
-<a href="https://csirnet.nta.ac.in/"> Joint CSIR-UGC National Eligibility Test Lecturership (NET-LS) Physics</a></p>
-
-<p><h4 class="year">2018</h4>
-<a href="https://www.iitg.ac.in/gate-jam/index.html">Graduate Aptitude Test in Engineering (GATE) Physics</a></p>
-
-<p><h4 class="year">2015</h4></div>
-<a href="https://www.iitr.ac.in/gate/jam2015.html">Joint Admission Test for M.Sc for IIT (JAM) Physics</a></p>
-
-<div class="group">
-<h3>Technical skills</h3>
-<dl class="skills-list">
+<p>🏫 Secondary (10th Standard) --&gt;U.G.M.K Girls' High School, West Bengal, India</p></li></ul></div></details><details class="record"><summary>Scholastic achievements</summary><div class="record-content"><p></p><h4 class="year">2017 and 2019</h4><a href="https://csirnet.nta.ac.in/"> Joint CSIR-UGC National Eligibility Test Lecturership (NET-LS) Physics</a><p></p><h4 class="year">2018</h4><a href="https://www.iitg.ac.in/gate-jam/index.html">Graduate Aptitude Test in Engineering (GATE) Physics</a><p></p><h4 class="year">2015</h4></div></details><details class="record"><summary>Technical skills</summary><div class="record-content"><dl class="skills-list">
   <dt>Operating systems</dt><dd>Linux (CentOS, Ubuntu), Windows</dd>
-  <dt>Programming and analysis</dt><dd>Python, Fortran, Deep Learning & Classical Machine Learning</dd>
+  <dt>Programming and analysis</dt><dd>Python, Fortran, Deep Learning &amp; Classical Machine Learning</dd>
   <dt>Radio data processing</dt><dd>CASA, WSClean, PyBDSF, DDFacet, KillMS, CARACal, AOFlagger, SPAM, CAPTURE</dd>
   <dt>X-ray data analysis</dt><dd>XMM-SAS, CIAO, HEASoft, eSASS</dd>
   <dt>Visualisation and catalogues</dt><dd>APLpy, DS9, CARTA, TOPCAT</dd>
   <dt>Document preparation</dt><dd>LaTeX, Overleaf, Microsoft Office, LibreOffice</dd>
-</dl></div>
-<div class="group">
-<h3>Previous research activities</h3>
-<h4 class="year">2017</h4>
-<p>Master’s Thesis Work on &quot;Study of Different Theoretical Approaches to Electron Induced Inner Shell Ionization Cross Section&quot;. Kalyani University, West Bengal, India.</p></div>
-<div class="group">
-<h3>Awards and grants</h3>
-<p>
-<h4 class="year">2026</h4>
-<ul>
+</dl></div></details><details class="record"><summary>Previous research activities</summary><div class="record-content"><h4 class="year">2017</h4><p>Master’s Thesis Work on "Study of Different Theoretical Approaches to Electron Induced Inner Shell Ionization Cross Section". Kalyani University, West Bengal, India.</p></div></details><details class="record"><summary>Awards and grants</summary><div class="record-content"><p>
+</p><h4 class="year">2026</h4><ul>
 <li>
-<a href="https://www.linkedin.com/posts/fla2023_congratulations-to-dr-swarna-chatterjee-activity-7472265802566606848-BQQJ">URSI GASS 2026 Young Scientist Award</a> · Kraków, Poland</p>
-<li><p>Accommodation Grant, AfAS 2026, Kasane, Botswana (2026) — BWP 10,500</p></li>
-<li>Rhodes University travel and subsistence grant for URSI GASS 2026 — ZAR 30,000.</li></ul></div>
-<h4 class="year">2025</h4>
-<ul>
+<a href="https://www.linkedin.com/posts/fla2023_congratulations-to-dr-swarna-chatterjee-activity-7472265802566606848-BQQJ">URSI GASS 2026 Young Scientist Award</a> · Kraków, Poland
+</li><li><p>Accommodation Grant, AfAS 2026, Kasane, Botswana (2026) — BWP 10,500</p></li>
+<li>Rhodes University travel and subsistence grant for URSI GASS 2026 — ZAR 30,000.</li></ul></div></details><details class="record"><summary>International visits</summary><div class="record-content"><h4 class="year">2026</h4><ul><li>Deutsches Zentrum für Astrophysik (DZA), Görlitz, Germany (August).</li></ul><h4 class="year">2025</h4><ul>
 <li>
-<p>Registration Fee Grant, SKAO 2025 Meeting, Germany (2025) — EUR 450</p></li></ul>
-<h4 class="year">2022</h4>
-<ul>
+<p>École Polytechnique Fédérale de Lausanne, Lausanne, Switzerland (June and August)</p></li></ul><h4 class="year">2022</h4><ul>
 <li>
-<p>Best Poster Award, from 21st National Space science Symposium, IISER Kolkata — INR 5000</p></li>
-<li>
-<p>International Travel grant of Science and Engineering Research Board (SERB), Govt. of India,for SPARCS-XI: Rise of Sky Surveys Conference, Gauteng, South Africa— INR 65,000</p></li>
-<li>
-<p>Accommodation Grant, SPARCS-XI (2022) — ZAR 14,000</p></li>
-<li>
-<p>International Travel Grant, IIT Indore (2022) - INR 85,000 (Declined)</p></li></ul>
-<div class="group">
-<h3>International visits</h3>
-<h4 class="year">2026</h4>
-<ul><li>Deutsches Zentrum für Astrophysik (DZA), Görlitz, Germany (August).</li></ul>
-<h4 class="year">2025</h4>
-<ul>
-<li>
-<p>École Polytechnique Fédérale de Lausanne, Lausanne, Switzerland (June and August)</p></li></ul>
-<h4 class="year">2022</h4>
-<ul>
-<li>
-<p>South African Radio Astronomy Observatory, Cape Town, South Africa</p></li></ul></div></section>
-<section id="conferences" class="wrap section archive">
-<h2>Conferences and Seminars</h2>
-<div class="group">
-<h3>Talks</h3>
-<h4 class="year">2026</h4>
-<ul>
+<p>South African Radio Astronomy Observatory, Cape Town, South Africa</p></li></ul></div></details></div></section>
+<section id="conferences" class="wrap section archive compact"><h2>Conferences and Seminars</h2><div class="overview-grid"><article class="card overview-card"><p class="eyebrow">2026 · Kraków</p><h3>URSI GASS</h3><p>Contributed talk</p></article><article class="card overview-card"><p class="eyebrow">2025 · Winterthur</p><h3>Swiss SKA Days</h3><p>Galaxy clusters and machine learning</p></article><article class="card overview-card"><p class="eyebrow">2026 · Bengaluru</p><h3>eROSITA workshop</h3><p>Hands-on X-ray data analysis</p></article></div><div class="record-list"><details class="record"><summary>Talks</summary><div class="record-content"><h4 class="year">2026</h4><ul>
 <li>URSI General Assembly and Scientific Symposium (GASS), Kraków, Poland.</li>
 <li>African Astronomical Society (AfAS) Annual Conference, Kasane, Botswana.</li>
-</ul>
-<h4 class="year">2025</h4>
-<ul>
+</ul><h4 class="year">2025</h4><ul>
 <li>SPARCS XIII: Return of the Data, Cairns, Australia.<br><em>Exploring the Non-Thermal Emission in Low-Mass Galaxy Clusters</em></li>
 <li>Swiss SKA Days, Winterthur, Switzerland.<br><em>Galaxy Clusters on the Road to the SKA: Probing Diffuse Emission with Machine Learning</em></li>
 <li>SKAO Science Meeting, Görlitz, Germany.</li>
-</ul>
-<h4 class="year">2024</h4>
-<ul>
+</ul><h4 class="year">2024</h4><ul>
 <li>6th URSI Regional Conference in Radio Science.<br><em>Understanding the dynamical status and the radio halo emission in Abell 384</em></li>
 <li>National Space Science Symposium.<br><em>Exploring the extended radio structures in merging galaxy clusters</em></li>
-</ul>
-<h4 class="year">2022</h4>
-<ul>
+</ul><h4 class="year">2022</h4><ul>
 <li>SPARCS XI: The Rise of the Sky Surveys.<br><em>The Spectral Study of Halos and Relics of Massive Merging Clusters</em></li>
 <li>3rd URSI Atlantic and Asia Pacific Radio Science Meeting (AT-AP-RASC).<br><em>Clusters of galaxies as seen in the sub-GHz band</em><br><em>Sunyaev–Zeldovich Effect “hole” in the Bullet cluster at cm-wavelength</em></li>
-</ul>
-<h4 class="year">2021</h4>
-<ul>
+</ul><h4 class="year">2021</h4><ul>
 <li>SPARCS 2021: Capturing Science from the Pathfinder Survey Data.</li>
 <li>8th Annual Science at Low Frequencies (SALF) Conference.<br><em>Studying merging cluster with uGMRT</em> · <a href="https://www.youtube.com/watch?v=MvdsMoGuYcw">Watch the talk ↗</a></li>
-</ul>
-</div>
-<div class="group">
-<h3>Poster presentations</h3>
-<h4 class="year">2026</h4>
-<ul>
+</ul></div></details><details class="record"><summary>Poster presentations</summary><div class="record-content"><h4 class="year">2026</h4><ul>
 <li>European Astronomical Society Annual Meeting.</li>
 <li>SKA India Science Meeting.</li>
-</ul>
-<h4 class="year">2025</h4>
-<ul>
+</ul><h4 class="year">2025</h4><ul>
 <li>General Assembly &amp; 5th Annual Conference of the African Astronomical Society.<br><em>The Radio Halo in Abell 384: Insights from Multi-Wavelength Observations</em></li>
 <li>SARAO Bursary Conference.<br><em>Leveraging Machine Learning for Studying Diffuse Radio Emission in Galaxy Clusters</em></li>
-</ul>
-<h4 class="year">2024</h4>
-<ul>
+</ul><h4 class="year">2024</h4><ul>
 <li>42nd Annual Meeting of the Astronomical Society of India (ASI).<br><em>The enigmatic radio relic in the low-mass cluster Abell 2108</em></li>
 <li>SPARCS XII: Pushing Toward the Final Frontier.<br><em>The Faint Radio Relics of the Low-Mass Cluster A2108</em></li>
-</ul>
-<h4 class="year">2023</h4>
-<ul>
+</ul><h4 class="year">2023</h4><ul>
 <li>41st Annual Meeting of the Astronomical Society of India (ASI).<br><em>The sub-GHz perspective and spectral study of the MERGHERS clusters</em></li>
-</ul>
-<h4 class="year">2022</h4>
-<ul>
+</ul><h4 class="year">2022</h4><ul>
 <li>21st National Space Science Symposium (NSSS).</li>
 <li>40th Annual Meeting of the Astronomical Society of India (ASI).<br><em>A Radio and X-ray view of merging cluster A1351</em> · <a href="https://youtu.be/6aLZC8-ICZM?list=PLtxxbMktGS8qFl7bKCDWx89lXHiOKgjsE&amp;t=7682">Watch the presentation ↗</a></li>
 <li>VLA Sky Survey in the Multi-Wavelength Spotlight.<br><em>Multi-wavelength Picture of Galaxy Cluster</em></li>
 <li>5th URSI Regional Conference in Radio Science.<br><em>On Multi-frequency Observations of Massive Merging Clusters</em></li>
-</ul>
-</div>
-<div class="group">
-<h3>Seminars and workshops</h3>
-<h4 class="year">2026</h4>
-<ul>
+</ul></div></details><details class="record"><summary>Seminars and workshops</summary><div class="record-content"><h4 class="year">2026</h4><ul>
 <li>eROSITA Science and Data Analysis Workshop, CHRIST (Deemed to be University), Bengaluru, India.</li>
-</ul>
-<h4 class="year">2021</h4>
-<ul>
+</ul><h4 class="year">2021</h4><ul>
 <li>A new window on the radio emission from galaxies, clusters and cosmic web (RGCW) meeting.</li>
-</ul>
-<h4 class="year">2020</h4>
-<ul>
+</ul><h4 class="year">2020</h4><ul>
 <li>Recent Advances in Astronomy and Space Sciences (RAASS) colloquium.</li>
-</ul>
-</div>
-</section>
-<section id="teaching" class="wrap section archive">
-<h2>Teaching &amp; outreach</h2>
-<div class="group">
-<h3>Teaching and supervision</h3>
-<p>Co-supervision</p>
-<p>– Ms. Keletso Dichaba — Ph.D. candidate, Rhodes University (Ongoing)</p>
-<p>Summer Research Training</p>
-<p>– Ms. Swathy S. — Summer Research Fellowship Programme-2024</p>
-<p>– Ms. Harini K.R. — Summer Research Fellowship Programme-2023</p>
-<p>Tutorials Conducted</p>
-<p>– SKA India Summer Training School (2025)</p>
-<p>– National Programme on Technology Enhanced Learning (NPTEL) (2023)</p>
-<p>Teaching Assistantship</p>
-<p>– Department of Astronomy, Astrophysics &amp; Space Engineering, IIT Indore (2019–2024)</p>
-<p>Courses taught: Astrostatistics, High Energy Astronomy, Advanced Astronomy Laboratory, Python.</p>
-<p>Scientific Referee:</p>
-<p>Reviewer: Monthly Notices for Royal astronomical Society (2025)</p>
-<p>Co-reviewer: Nature Communication (2025)</p>
-<p>Telescope: GMRT Proposals (2022 – Present)</p>
-<p>Other Experience</p>
-<p>– Subject Expert (Physics), Chegg India — Freelance Instructor up to Bachelor’s Level (2018–2019)</p></div>
-<div class="group">
-<h3>Outreach activities</h3>
-<ul>
+</ul></div></details></div></section>
+<section id="teaching" class="wrap section archive compact"><h2>Teaching &amp; outreach</h2><div class="overview-grid"><article class="card overview-card"><p class="eyebrow">Teaching</p><h3>SKA India Summer Training School</h3><p>Teaching assistant at IIT Indore, 2025.</p></article><article class="card overview-card"><p class="eyebrow">Supervision</p><h3>PhD co-supervision</h3><p>Keletso Dichaba, Rhodes University.</p></article><article class="card overview-card"><p class="eyebrow">Outreach</p><h3>Astronomy for the public</h3><p><a href="https://youtu.be/3yT1tlwJMwE?t=8373">Watch the National Science Day lecture ↗</a></p></article></div><div class="record-list"><details class="record"><summary>Teaching and supervision</summary><div class="record-content"><p>Co-supervision</p><p>– Ms. Keletso Dichaba — Ph.D. candidate, Rhodes University (Ongoing)</p><p>Summer Research Training</p><p>– Ms. Swathy S. — Summer Research Fellowship Programme-2024</p><p>– Ms. Harini K.R. — Summer Research Fellowship Programme-2023</p><p>Tutorials Conducted</p><p>– SKA India Summer Training School (2025)</p><p>– National Programme on Technology Enhanced Learning (NPTEL) (2023)</p><p>Teaching Assistantship</p><p>– Department of Astronomy, Astrophysics &amp; Space Engineering, IIT Indore (2019–2024)</p><p>Courses taught: Astrostatistics, High Energy Astronomy, Advanced Astronomy Laboratory, Python.</p><p>Scientific Referee:</p><p>Reviewer: Monthly Notices for Royal astronomical Society (2025)</p><p>Co-reviewer: Nature Communication (2025)</p><p>Telescope: GMRT Proposals (2022 – Present)</p><p>Other Experience</p><p>– Subject Expert (Physics), Chegg India — Freelance Instructor up to Bachelor’s Level (2018–2019)</p></div></details><details class="record"><summary>Outreach activities</summary><div class="record-content"><ul>
 <li>
 <p>Volunteer for the Student Solar Ambassador Workshop, an initiative by IIT Bombay towards Energy Swaraj., IIT Indore, India, 2nd October 2019.</p></li>
 <li>
-<p>Science and Astronomy outreach on Women&#x27;s day in a local girls school in Simrol, Madhya Pradesh, India, 8th March 2020. </p></li>
+<p>Science and Astronomy outreach on Women's day in a local girls school in Simrol, Madhya Pradesh, India, 8th March 2020. </p></li>
 <li>
 <p>Popular Lecture in Citizen Science Program for Astronomy on the National Science Day, IIT Indore, India, 28 February 2021. <a href="https://youtu.be/3yT1tlwJMwE?t=8373">Youtube link</a></p></li>
 <li>
@@ -501,7 +320,7 @@ Mohnani, S., <strong>Chatterjee, S.</strong>, Banerjee, B., et al. ·
 <li>
 <p>Volunteer in OLYMPIAD Exposure Campin Astronomy 2023, IIT Indore, India.</p></li>
 <li>
-<p>Volunteer in Astronomy Tinkering Lab, IIT Indore, 2023.</p></li></ul></div></section>
+<p>Volunteer in Astronomy Tinkering Lab, IIT Indore, 2023.</p></li></ul></div></details></div></section>
 
 </main>
 <footer class="wrap">
@@ -509,5 +328,28 @@ Mohnani, S., <strong>Chatterjee, S.</strong>, Banerjee, B., et al. ·
 <a href="https://orcid.org/0000-0001-8194-8714">ORCID</a>
 <script src="site-settings.js"></script>
 <script src="script.js"></script>
+<script>
+(() => {
+  const header = document.querySelector("body > header");
+  const links = [...header.querySelectorAll('a[href^="#"]')];
+  const syncOffset = () => document.documentElement.style.setProperty("--nav-offset", `${header.offsetHeight + 8}px`);
+  syncOffset();
+  if ("ResizeObserver" in window) new ResizeObserver(syncOffset).observe(header);
+  function showTarget() {
+    const target = document.getElementById(location.hash.slice(1));
+    links.forEach(link => {
+      if (target && link.hash === location.hash) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    const record = target?.closest("details");
+    if (record && !record.open) {
+      record.open = true;
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", showTarget);
+  showTarget();
+})();
+</script>
 </body>
 </html>
